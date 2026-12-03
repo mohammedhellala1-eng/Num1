@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomers | Nuclear Batch 10</title>
+
+<style>
+:root {
+  --bg: #040c1f;
+  --bg2: #0a1f4d;
+  --blue: #1e5bff;
+  --gold: #f5b82e;
+  --gold-soft: #ffd978;
+  --red: #e63946;
+  --silver: #b9c6dd;
+  --card: rgba(255,255,255,.06);
+  --border: rgba(245,184,46,.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif; color: #fff; min-height: 100vh; padding: 18px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(30,91,255,.35), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(230,57,70,.15), transparent 40%),
+    linear-gradient(160deg,var(--bg2),var(--bg) 60%) fixed;
+}
+a { color: var(--gold); text-decoration: none; }
+.container { max-width: 900px; margin: 0 auto; }
+.hidden { display: none !important; }
+
+/* HEADER */
+.header {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 20px; margin-bottom: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+.logo { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 0 14px rgba(30,91,255,.7)); }
+.header-text { flex: 1; min-width: 240px; }
+.header h1 { font-size: 30px; color: var(--gold); line-height: 1.2; }
+.header h1 span { color: #fff; }
+.tagline { color: var(--gold-soft); font-weight: bold; margin: 6px 0 8px; }
+.blurb { color: var(--silver); font-size: 14px; line-height: 1.7; }
+.blurb b { color: var(--gold-soft); }
+
+/* SEARCH AND LAYOUT */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+.search {
+  flex: 1; min-width: 200px; padding: 14px 16px; font-size: 16px; color: #fff;
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; outline: none;
+}
+.search:focus { border-color: var(--gold); }
+.toggle { display: flex; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.toggle button { background: var(--card); color: var(--silver); border: 0; padding: 0 16px; font-size: 14px; cursor: pointer; }
+.toggle button.active { background: var(--gold); color: #1a1200; font-weight: bold; }
+.count { color: var(--silver); font-size: 14px; margin: 14px 4px; }
+
+.students { display: grid; gap: 12px; }
+.students.grid { grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); }
+.students.list { grid-template-columns: 1fr; }
+
+.card {
+  display: flex; align-items: center; gap: 12px; color: #fff;
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px; transition: .2s;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 6px 20px rgba(30,91,255,.35); }
+.grid .card { flex-direction: column; text-align: center; padding: 18px 10px; }
+.list .card { flex-direction: row; padding: 12px 16px; }
+.card small { color: var(--silver); display: block; margin-top: 3px; }
+.card .arrow { margin-left: auto; color: var(--gold); }
+.grid .card .arrow { display: none; }
+
+/* AVATAR */
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+  border: 3px solid var(--gold); background: #0d2a66;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar img, .avatar svg { width: 100%; height: 100%; object-fit: cover; }
+.avatar.big { width: 150px; height: 150px; border-width: 5px; margin: 0 auto 20px; box-shadow: 0 0 25px rgba(30,91,255,.6); }
+.empty { text-align: center; color: var(--silver); padding: 30px 0; }
+
+/* PROFILE */
+.profile {
+  background: var(--card); border: 1px solid var(--border); border-radius: 26px;
+  padding: 32px 22px; text-align: center; box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+.profile h2 { color: var(--gold); font-size: 28px; margin-bottom: 6px; }
+.badge {
+  display: inline-block; margin: 4px 0 24px; padding: 5px 14px; border-radius: 20px;
+  background: rgba(30,91,255,.25); border: 1px solid var(--blue); color: #cfe0ff; font-size: 14px;
+}
+.details { text-align: left; }
+.detail {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: rgba(255,255,255,.055); border-left: 4px solid var(--gold);
+  padding: 14px 16px; border-radius: 12px; margin: 10px 0;
+}
+.detail strong { color: var(--gold); }
+.copy {
+  background: none; color: var(--gold); border: 1px solid var(--border);
+  border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+}
+.social-title { color: var(--gold); font-size: 20px; margin: 28px 0 14px; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.social a { color: #fff; background: #1877f2; padding: 12px 18px; border-radius: 12px; font-weight: bold; transition: .2s; }
+.social a.instagram { background: #c13584; }
+.social a.whatsapp { background: #25d366; color: #063; }
+.social a:hover { transform: translateY(-3px); opacity: .9; }
+.none { color: var(--silver); font-size: 14px; }
+.footer { color: var(--silver); text-align: center; margin-top: 26px; font-size: 13px; }
+
+@media (max-width: 480px) {
+  .header { justify-content: center; text-align: center; }
+  .header h1 { font-size: 24px; }
+  .profile { padding: 24px 14px; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <img class="logo" id="logo" src="logo.png" alt="Batch 10 logo"
+         onerror="this.outerHTML='<div class=&quot;logo&quot; style=&quot;font-size:70px;text-align:center;color:#f5b82e&quot;>☢10</div>'">
+    <div class="header-text">
+      <h1>The Tenth Batch <span>| Batch 10</span></h1>
+      <p class="tagline">⚛ Welcome, Atomers!</p>
+      <p class="blurb">
+        <b>Dabaa Nuclear School</b> is where tomorrow's nuclear experts are born.
+        Here, every <b>Atomer</b> learns, builds and dreams big, powering Egypt's
+        nuclear future with knowledge and passion. Atomers are curious, disciplined
+        and ready to lead. Meet the Atomers of Batch 10!
+      </p>
+    </div>
+  </header>
+
+  <!-- LIST VIEW -->
+  <section id="listView">
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Search Atomers by name or serial number...">
+      <div class="toggle">
+        <button id="btnGrid" class="active">Grid</button>
+        <button id="btnList">List</button>
+      </div>
+    </div>
+    <p id="count" class="count"></p>
+    <div id="students" class="students grid"></div>
+  </section>
+
+  <!-- PROFILE VIEW -->
+  <section id="profileView" class="hidden"></section>
+
+  <p class="footer">Nuclear Batch 10 | Dabaa Nuclear School © 2026 | Made by Atomers, for Atomers ⚛</p>
+</main>
+
+<script>
+/* =========================================================
+   ✏️ STUDENT DATA — THIS IS THE ONLY PART YOU EDIT
+   ---------------------------------------------------------
+   Each student has a block like this:
+
+     5: {
+       name: "Ahmed Mohamed",
+       nickname: "ahmed_m",
+       birthDate: "2008-05-14",          // YYYY-MM-DD
+       phone: "01012345678",
+       whatsapp: "201012345678",         // international, no +
+       facebook: "https://facebook.com/ahmed",
+       instagram: "https://instagram.com/ahmed",
+       photo: "photos/5.jpg"
+     },
+
+   - The number before ":" is the student's number (1 to 60).
+   - Any field you don't have: delete that line or leave "".
+   - Keep the comma "," after every closing }.
+   - A student with no block shows default info.
+   ========================================================= */
+const data = {
+
+  1: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+
+  2: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  3: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  4: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  5: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  6: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  7: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  8: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  9: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  10: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  11: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  12: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  13: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  14: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  15: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  16: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  17: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  18: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  19: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  20: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  21: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  22: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  23: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  24: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  25: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  26: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  27: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  28: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  29: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  30: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  31: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  32: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  33: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  34: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  35: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  36: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  37: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  38: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  39: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  40: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  41: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  42: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  43: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  44: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  45: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  46: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  47: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  48: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  49: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  50: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  51: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  52: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  53: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  54: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  55: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  56: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  57: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  58: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  59: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  60: {
+    name: "Student Name Here",
+    nickname: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  },
+  // copy a block, change the number (3, 4, 5 ... 60), and fill it in
+
+};
+
+/* =========================================================
+   DEFAULTS + BUILD STUDENT LIST (no need to edit)
+   ========================================================= */
+const students = Array.from({ length: 60 }, (_, i) => {
+  const n = i + 1;
+  const defaults = {
+    id: n,
+    name: "Atomer " + String(n).padStart(2, "0"),
+    nickname: "Batch 10",
+    governorate: "Matrouh",
+    center: "Dabaa",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  };
+  const mine = data[n] || {};
+  // empty fields ("") do not erase the defaults
+  Object.keys(mine).forEach(k => { if (mine[k] === "") delete mine[k]; });
+  return { ...defaults, ...mine, id: n };
+});
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = id => document.getElementById(id);
+
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+const serial = id => "B10-" + String(id).padStart(4, "0");
+
+function formatBirthDate(date) {
+  if (!date) return "Not provided yet";
+  const parts = date.split("-");
+  if (parts.length !== 3) return "Not provided yet";
+  const year = Number(parts[0]), month = Number(parts[1]), day = Number(parts[2]);
+  const d = new Date(year, month - 1, day, 12);
+  if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) {
+    return "Not provided yet";
+  }
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function makeAvatar(student, big) {
+  const box = el("div", "avatar" + (big ? " big" : ""));
+  const placeholder = () => {
+    box.innerHTML =
+      '<svg viewBox="0 0 100 100">' +
+      '<rect width="100" height="100" fill="#0d2a66"/>' +
+      '<circle cx="50" cy="38" r="18" fill="#f5b82e"/>' +
+      '<path d="M14 100c0-24 16-38 36-38s36 14 36 38z" fill="#f5b82e"/>' +
+      '</svg>';
+  };
+  if (student.photo) {
+    const img = document.createElement("img");
+    img.src = student.photo;
+    img.alt = student.name;
+    img.onerror = placeholder;
+    box.appendChild(img);
+  } else {
+    placeholder();
+  }
+  return box;
+}
+
+/* =========================================================
+   LIST VIEW
+   ========================================================= */
+function renderList() {
+  const q = $("search").value.trim().toLowerCase();
+  const items = students.filter(s =>
+    s.name.toLowerCase().includes(q) || serial(s.id).toLowerCase().includes(q));
+
+  $("count").textContent = items.length + (items.length === 1 ? " Atomer" : " Atomers");
+  const box = $("students");
+  box.replaceChildren();
+
+  if (!items.length) {
+    box.appendChild(el("p", "empty", "No Atomers found."));
+    return;
+  }
+  items.forEach(s => {
+    const card = el("a", "card");
+    card.href = "#/student/" + s.id;
+    const info = el("div");
+    info.append(el("strong", "", s.name), el("small", "", serial(s.id)));
+    card.append(makeAvatar(s, false), info, el("span", "arrow", "→"));
+    box.appendChild(card);
+  });
+}
+
+function setLayout(mode) {
+  $("students").className = "students " + mode;
+  $("btnGrid").classList.toggle("active", mode === "grid");
+  $("btnList").classList.toggle("active", mode === "list");
+}
+
+$("search").addEventListener("input", renderList);
+$("btnGrid").onclick = () => setLayout("grid");
+$("btnList").onclick = () => setLayout("list");
+
+/* =========================================================
+   PROFILE VIEW
+   ========================================================= */
+function addDetail(parent, label, value, copyable) {
+  const row = el("div", "detail");
+  row.append(el("strong", "", label), el("span", "", value || "Not provided yet"));
+  if (copyable && value) {
+    const btn = el("button", "copy", "Copy");
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = "Copied ✓";
+      } catch {
+        btn.textContent = "Failed";
+      }
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    };
+    row.appendChild(btn);
+  }
+  parent.appendChild(row);
+}
+
+// Only http / https links are allowed (safety)
+function addSocial(parent, title, url, cls) {
+  if (!url) return;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return;
+    const a = el("a", cls || "", title);
+    a.href = u.href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    parent.appendChild(a);
+  } catch {
+    // invalid link: ignore
+  }
+}
+
+function renderProfile(id) {
+  const view = $("profileView");
+  view.replaceChildren();
+
+  const s = students.find(x => x.id === id);
+  const card = el("div", "profile");
+  view.appendChild(card);
+
+  if (!s) {
+    card.append(el("h2", "", "Atomer not found"),
+                el("p", "none", "Check the student number in the link."));
+    return;
+  }
+
+  document.title = s.name + " | Atomers Batch 10";
+  card.append(makeAvatar(s, true), el("h2", "", s.name),
+              el("span", "badge", "⚛ @" + s.nickname + " · Atomer"));
+
+  const details = el("div", "details");
+  addDetail(details, "Serial number", serial(s.id));
+  addDetail(details, "Governorate", s.governorate);
+  addDetail(details, "Center", s.center);
+  addDetail(details, "Date of Birth", formatBirthDate(s.birthDate));
+  addDetail(details, "Phone number", s.phone, true);
+  card.appendChild(details);
+
+  card.appendChild(el("h3", "social-title", "Atomer's Social Accounts"));
+  const social = el("div", "social");
+  addSocial(social, "Facebook", s.facebook);
+  addSocial(social, "Instagram", s.instagram, "instagram");
+  if (s.whatsapp) addSocial(social, "WhatsApp 💬", "https://wa.me/" + encodeURIComponent(s.whatsapp), "whatsapp");
+  if (!social.children.length) social.appendChild(el("p", "none", "No social links added yet."));
+  card.appendChild(social);
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function route() {
+  const m = location.hash.match(/^#\/student\/(\d+)$/);
+  $("listView").classList.toggle("hidden", !!m);
+  $("profileView").classList.toggle("hidden", !m);
+  if (m) {
+    renderProfile(Number(m[1]));
+  } else {
+    document.title = "Atomers | Nuclear Batch 10";
+    renderList();
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
