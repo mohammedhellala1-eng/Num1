@@ -191,16 +191,16 @@ h4 {
    ========================================================= */
 const data = {
 1: {
-    name: "Tarek Ibraheem Said",
-    nickname: "Tarek Ibraheem",
-    governorate: "Kafr EL-Shakh",
-    center: "unknown",
-    birthDate: "unknown",
-    phone: "01039131707",
-    whatsapp: "201039131707",
-    facebook: "https://www.facebook.com/share/1ChArYFq3q/",
-    instagram: "https://www.instagram.com/_tvrekk?fqnt=cnA3YXN4NW9ienp6",
-    photo: "1.jpg"
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
   },
   2: {
     name: "",
@@ -335,16 +335,16 @@ const data = {
     photo: "photo/"
   },
   13: {
-    name: "Mohamed Ahmed Sobhy Hellala",
-    nickname: "SOBHY",
-    governorate: "EL-Monfeya",
-    center: "Shibeen EL-Koom",
-    birthDate: "2011-1-1",
-    phone: "01041270325",
-    whatsapp: "201041270325",
-    facebook: "https://www.facebook.com/share/1Jc71DWKzS/",
-    instagram: "https://www.instagram.com/mohamd2011.1.1?cplk=MXJ5N2lmdW56Y3h2MA==",
-    photo: "13.png"
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
   },
   14: {
     name: "",
@@ -431,16 +431,16 @@ const data = {
     photo: "photo/"
   },
   21: {
-    name: "",
-    nickname: "",
-    governorate: "",
-    center: "",
-    birthDate: "",
-    phone: "",
-    whatsapp: "",
-    facebook: "",
-    instagram: "",
-    photo: "photo/"
+    name: "Tarek Ibraheem Said",
+    nickname: "Tarek Ibraheem",
+    governorate: "Kafr EL-Shakh",
+    center: "unknown",
+    birthDate: "unknown",
+    phone: "01039131707",
+    whatsapp: "201039131707",
+    facebook: "https://www.facebook.com/share/1ChArYFq3q/",
+    instagram: "https://www.instagram.com/_tvrekk?fqnt=cnA3YXN4NW9ienp6",
+    photo: "21.jpg"
   },
   22: {
     name: "",
@@ -575,16 +575,16 @@ const data = {
     photo: "photo/"
   },
   33: {
-    name: "",
-    nickname: "",
-    governorate: "",
-    center: "",
-    birthDate: "",
-    phone: "",
-    whatsapp: "",
-    facebook: "",
-    instagram: "",
-    photo: "photo/"
+    name: "Mohamed Ahmed Sobhy Hellala",
+    nickname: "SOBHY",
+    governorate: "EL-Monfeya",
+    center: "Shibeen EL-Koom",
+    birthDate: "2011-1-1",
+    phone: "01041270325",
+    whatsapp: "201041270325",
+    facebook: "https://www.facebook.com/share/1Jc71DWKzS/",
+    instagram: "https://www.instagram.com/mohamd2011.1.1?cplk=MXJ5N2lmdW56Y3h2MA==",
+    photo: "33.png"
   },
   34: {
     name: "",
@@ -908,7 +908,8 @@ const data = {
     whatsapp: "",
     facebook: "",
     instagram: "",
-    photo: "photo/"
+    photo: "photo/",
+    
   },
   // copy a block, change the number (3, 4, 5 ... 60), and fill it in
 
@@ -950,7 +951,7 @@ function el(tag, className, text) {
   return e;
 }
 
-const serial = id => "B10-" + String(id).padStart(4, "0");
+const serial = id => "Batch10-" + String(id).padStart(1, "0");
 
 function formatBirthDate(date) {
   if (!date) return "Not provided yet";
@@ -1084,6 +1085,7 @@ function renderProfile(id) {
   addDetail(details, "Center", s.center);
   addDetail(details, "Date of Birth", formatBirthDate(s.birthDate));
   addDetail(details, "Phone number", s.phone, true);
+  //addDetail(details, "Specialization", s.specialization);//
   card.appendChild(details);
 
   card.appendChild(el("h3", "social-title", "Atomer's Social Accounts"));
