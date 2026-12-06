@@ -1029,7 +1029,7 @@ function renderList() {
     card.href = "#/student/" + s.id;
     const info = el("div");
     const strong = el("strong");
-    if (s.eng) strong.append(el("span", "eng-tag", "ENG"));
+    if (s.eng) strong.append(el("span", "eng-tag", "Eng"));
     strong.append(s.name);
     info.append(strong, el("small", "", serial(s.id)));
     card.append(makeAvatar(s, false), info, el("span", "arrow", "→"));
