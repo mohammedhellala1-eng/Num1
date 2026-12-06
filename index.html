@@ -113,6 +113,22 @@ border-radius: 200px;
 .none { color: var(--silver); font-size: 14px; }
 .footer { color: var(--silver); text-align: center; margin-top: 26px; font-size: 13px; }
 
+/* ENG TAG */
+.eng-tag {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ff4d6d;
+  background: rgba(255,77,109,.15);
+  border: 2px solid #ff4d6d;
+  border-radius: 10px;
+  padding: 2px 12px;
+  margin-inline-end: 8px;
+  text-shadow: 0 0 10px rgba(255,77,109,.7);
+}
+.card .eng-tag { font-size: 16px; padding: 1px 8px; }
+
 @media (max-width: 480px) {
   .header { justify-content: center; text-align: center; }
   .header h1 { font-size: 24px; }
@@ -175,6 +191,7 @@ h4 {
 
      5: {
        name: "Ahmed Mohamed",
+       eng: true,                        // optional: shows the ENG tag
        nickname: "ahmed_m",
        birthDate: "2008-05-14",          // YYYY-MM-DD
        phone: "01012345678",
@@ -395,16 +412,16 @@ const data = {
     photo: "photo/"
   },
   18: {
-    name: "",
-    nickname: "",
-    governorate: "",
-    center: "",
-    birthDate: "",
-    phone: "",
-    whatsapp: "",
+    name: "Hassan Rashad Hassan Ali Abu Al-Hassan ",
+    nickname: "Abu EL-Hasan ",
+    governorate: "EL-Monoufia",
+    center: "Monouf",
+    birthDate: "2011-6-27",
+    phone:"01283570255",
+    whatsapp: "201283570255",
     facebook: "",
     instagram: "",
-    photo: "photo/"
+    photo: "18.jpg"
   },
   19: {
     name: "",
@@ -432,6 +449,7 @@ const data = {
   },
   21: {
     name: "Tarek Ibraheem Said",
+    eng: true,
     nickname: "Tarek Ibraheem",
     governorate: "Kafr EL-Shakh",
     center: "Fowa",
@@ -527,19 +545,20 @@ const data = {
     photo: "28."
   },
   29: {
-    name: "",
-    nickname: "",
-    governorate: "",
-    center: "",
-    birthDate: "",
-    phone: "",
-    whatsapp: "",
+    name: "Karim Sameh Saeed Abd EL-Shafi ",
+    nickname: "KEMO",
+    governorate: "EL-Monoufia",
+    center: "Quesna",
+    birthDate: "2010-10-20",
+    phone: "01206635378",
+    whatsapp: "201206635378",
     facebook: "",
     instagram: "",
-    photo: "photo/"
+    photo: ""
   },
   30: {
-    name: "Magdy Ayman Mohamed EL-Sheikh",
+    name:"Magdy Ayman Mohamed EL-Sheikh",
+        eng: true,
     nickname: "MGR",
     governorate: "EL-Gharbia",
     center: "EL-Santa",
@@ -548,7 +567,7 @@ const data = {
     whatsapp: "201552901124",
     facebook: "https://www.facebook.com/share/1CE8yGnkTQ/",
     instagram: "https://www.instagram.com/magdyaymanmohamed1?cnvx=dXhieDQzeWlzdjJx",
-    photo: "30."
+    photo: "30.jpg"
   },
   31: {
     name: "Mohamed Ibraheem Hussein Moburak",
@@ -576,6 +595,7 @@ const data = {
   },
   33: {
     name: "Mohamed Ahmed Sobhy Hellala",
+        eng: true,
     nickname: "SOBHY",
     governorate: "EL-Monoufia",
     center: "Shibeen EL-Koom",
@@ -612,6 +632,7 @@ const data = {
   },
   36: {
     name: " Mohamed Ahmed Mohamed Zaki",
+        eng: true,
     nickname: "ZAKI",
     governorate: "Ismailia",
     center: "Ismailia",
@@ -719,11 +740,11 @@ const data = {
     photo: "44."
   },
   45: {
-    name: "",
-    nickname: "",
-    governorate: "",
-    center: "",
-    birthDate: "",
+    name: "Mohamed Sami Ahmed Taha"  ,
+    nickname: "MOHAMED SAMI",
+    governorate: "EL-Behaira",
+    center: "Kafr EL-Dawar",
+    birthDate: "2010",
     phone: "",
     whatsapp: "",
     facebook: "",
@@ -1007,7 +1028,10 @@ function renderList() {
     const card = el("a", "card");
     card.href = "#/student/" + s.id;
     const info = el("div");
-    info.append(el("strong", "", s.name), el("small", "", serial(s.id)));
+    const strong = el("strong");
+    if (s.eng) strong.append(el("span", "eng-tag", "ENG"));
+    strong.append(s.name);
+    info.append(strong, el("small", "", serial(s.id)));
     card.append(makeAvatar(s, false), info, el("span", "arrow", "→"));
     box.appendChild(card);
   });
@@ -1076,7 +1100,10 @@ function renderProfile(id) {
   }
 
   document.title = s.name + " | Atomers Batch 10";
-  card.append(makeAvatar(s, true), el("h2", "", s.name),
+  const h2 = el("h2");
+  if (s.eng) h2.append(el("span", "eng-tag", "ENG"));
+  h2.append(s.name);
+  card.append(makeAvatar(s, true), h2,
               el("span", "badge", "⚛ @" + s.nickname + " · Atomer"));
 
   const details = el("div", "details");
