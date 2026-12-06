@@ -126,6 +126,7 @@ border-radius: 200px;
   padding: 2px 12px;
   margin-inline-end: 8px;
   text-shadow: 0 0 10px rgba(255,77,109,.7);
+  margin: 2px 50px;
 }
 .card .eng-tag { font-size: 16px; padding: 1px 8px; }
 
@@ -1101,7 +1102,8 @@ function renderProfile(id) {
 
   document.title = s.name + " | Atomers Batch 10";
   const h2 = el("h2");
-  if (s.eng) h2.append(el("span", "eng-tag", "ENG"));
+  if (s.eng) h2.append(el("span", "eng-tag", "Developer"));
+  
   h2.append(s.name);
   card.append(makeAvatar(s, true), h2,
               el("span", "badge", "⚛ @" + s.nickname + " · Atomer"));
