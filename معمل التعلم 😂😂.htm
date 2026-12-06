@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomers | Nuclear Batch 10</title>
+
+<style>
+:root {
+  --bg: #040c1f;
+  --bg2:gray;
+  --blue: #1e5bff;
+  --gold: #f5b82e;
+  --gold-soft: #ffd978;
+  --red: #e63946;
+  --silve : gray;
+  --card: rgba(255,255,255,.06);;
+  --border: gray;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif; color: #fff; min-height: 100vh; padding: 18px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(30,91,255,.35), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(230,57,70,.15), transparent 40%),
+    linear-gradient(160deg,var(--bg2),var(--bg) 60%) fixed;
+}
+a { color: var(--gold); text-decoration: none; }
+.container { max-width: 900px; margin: 0 auto; }
+.hidden { display: none !important; }
+
+/* HEADER */
+.header {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 20px; margin-bottom: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+.logo { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 0 14px rgba(30,91,255,.7));
+border-radius: 200px;
+}
+.header-text { flex: 1; min-width: 240px; }
+.header h1 { font-size: 30px; color: var(--gold); line-height: 1.2; }
+.header h1 span { color: #fff; }
+.tagline { color: var(--gold-soft); font-weight: bold; margin: 6px 0 8px; }
+.blurb { color: var(--silver); font-size: 14px; line-height: 1.7; }
+.blurb b { color: var(--gold-soft); }
+
+/* SEARCH AND LAYOUT */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+.search {
+  flex: 1; min-width: 200px; padding: 14px 16px; font-size: 16px; color: #fff;
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; outline: none;
+}
+.search:focus { border-color: var(--gold); }
+.toggle { display: flex; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.toggle button { background: var(--card); color: var(--silver); border: 0; padding: 0 16px; font-size: 14px; cursor: pointer; }
+.toggle button.active { background: var(--gold); color: #1a1200; font-weight: bold; }
+.count { color: var(--silver); font-size: 14px; margin: 14px 4px; }
+
+.students { display: grid; gap: 12px; }
+.students.grid { grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); }
+.students.list { grid-template-columns: 1fr; }
+
+.card {
+  display: flex; align-items: center; gap: 12px; color: #fff;
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px; transition: .2s;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 6px 20px rgba(30,91,255,.35); }
+.grid .card { flex-direction: column; text-align: center; padding: 18px 10px; }
+.list .card { flex-direction: row; padding: 12px 16px; }
+.card small { color: var(--silver); display: block; margin-top: 3px; }
+.card .arrow { margin-left: auto; color: var(--gold); }
+.grid .card .arrow { display: none; }
+
+/* AVATAR */
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+  border: 3px solid var(--gold); background: #0d2a66;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar img, .avatar svg { width: 100%; height: 100%; object-fit: cover; }
+.avatar.big { width: 150px; height: 150px; border-width: 5px; margin: 0 auto 20px; box-shadow: 0 0 25px rgba(30,91,255,.6); }
+.empty { text-align: center; color: var(--silver); padding: 30px 0; }
+
+/* PROFILE */
+.profile {
+  background: var(--card); border: 1px solid var(--border); border-radius: 26px;
+  padding: 32px 22px; text-align: center; box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+.profile h2 { color: var(--gold); font-size: 28px; margin-bottom: 6px; }
+.badge {
+  display: inline-block; margin: 4px 0 24px; padding: 5px 14px; border-radius: 20px;
+  background: rgba(30,91,255,.25); border: 1px solid var(--blue); color: #cfe0ff; font-size: 14px;
+}
+.details { text-align: left; }
+.detail {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: rgba(255,255,255,.055); border-left: 4px solid var(--gold);
+  padding: 14px 16px; border-radius: 12px; margin: 10px 0;
+}
+.detail strong { color: var(--gold); }
+.copy {
+  background: none; color: var(--gold); border: 1px solid var(--border);
+  border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+}
+.social-title { color: var(--gold); font-size: 20px; margin: 28px 0 14px; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.social a { color: #fff; background: #1877f2; padding: 12px 18px; border-radius: 12px; font-weight: bold; transition: .2s; }
+.social a.instagram { background: #c13584; }
+.social a.whatsapp { background: #25d366; color: #063; }
+.social a:hover { transform: translateY(-3px); opacity: .9; }
+.none { color: var(--silver); font-size: 14px; }
+.footer { color: var(--silver); text-align: center; margin-top: 26px; font-size: 13px; }
+
+@media (max-width: 480px) {
+  .header { justify-content: center; text-align: center; }
+  .header h1 { font-size: 24px; }
+  .profile { padding: 24px 14px; }
+}
+h4 {
+    color :gray;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <img class="logo" id="logo" src="logo.png" alt="Batch 10 logo"
+         onerror="this.outerHTML='<div class=&quot;logo&quot; style=&quot;font-size:70px;text-align:center;color:#f5b82e&quot;>☢10</div>'">
+    <div class="header-text">
+      <h1>The Tenth Batch <span>| Batch 10</span></h1>
+      <p class="tagline">⚛ Welcome, Atomers!</p>
+      <p class="blurb">
+        <b>Dabaa Nuclear School</b> is where tomorrow's nuclear experts are born.
+        Here, every <b>Atomer</b> learns, builds and dreams big, powering Egypt's
+        nuclear future with knowledge and passion. Atomers are curious, disciplined
+        and ready to lead. Meet the Atomers of Batch 10!
+      </p>
+    </div>
+  </header>
+
+  <!-- LIST VIEW -->
+  <section id="listView">
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Search Atomers by name or serial number...">
+      <div class="toggle">
+        <button id="btnGrid" class="active">Grid</button>
+        <button id="btnList">List</button>
+      </div>
+    </div>
+    <p id="count" class="count"></p>
+    <div id="students" class="students grid"></div>
+  </section>
+
+  <!-- PROFILE VIEW -->
+  <section id="profileView" class="hidden"></section>
+
+  <p class="footer">Nuclear Batch 10 | Dabaa Nuclear School © 2026 | Made by:<br/><h4>
+  Tarek Ibraheem<br/>
+  Mohamed Ahmed Sobhy <br/>
+  Mohamed Zaki<br/>
+  Magdy Ayman<br/></h4>
+  , for All Atomers ⚛</p>
+</main>
+
+<script>
+/* =========================================================
+   ✏️ STUDENT DATA — THIS IS THE ONLY PART YOU EDIT
+   ---------------------------------------------------------
+   Each student has a block like this:
+
+     5: {
+       name: "Ahmed Mohamed",
+       nickname: "ahmed_m",
+       birthDate: "2008-05-14",          // YYYY-MM-DD
+       phone: "01012345678",
+       whatsapp: "201012345678",         // international, no +
+       facebook: "https://facebook.com/ahmed",
+       instagram: "https://instagram.com/ahmed",
+       photo: "photos/5.jpg"
+     },
+
+   - The number before ":" is the student's number (1 to 60).
+   - Any field you don't have: delete that line or leave "".
+   - Keep the comma "," after every closing }.
+   - A student with no block shows default info.
+   ========================================================= */
+const data = {
+1: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  2: {
+    name: "Ahamed Sameh saied Shaaban",
+    nickname: "AHMED SAMEH",
+    governorate: "EL-Gharbia",
+    center: "Tanta",
+    birthDate: "2011-6-5",
+    phone: "01050844842",
+    whatsapp: "201050844842",
+    facebook: "https://www.facebook.com/profile.php?id=61579045027402&mibextid=ZbWKwL",
+    instagram: "",
+    photo: "2.jpeg"
+  },
+  3: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  4: {
+    name: "Ahmed Shaaban Gomaa Abd EL-Mawla",
+    nickname: "AHMED SHAABAN",
+    governorate: "Fayom",
+    center: "Atsa",
+    birthDate: "2011-1-1",
+    phone: "01006490372",
+    whatsapp: "201006490372",
+    facebook: "https://www.facebook.com/share/18nEgXsJp1/",
+    instagram: "",
+    photo: "4."
+  },
+  5: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  6: {
+    name: "Ahamed Mohamed Ahmed Aref",
+    nickname: "AHMED AREF",
+    governorate: "EL-Suez",
+    center: "EL-Salam1",
+    birthDate: "2010-5-26",
+    phone: "01064570642",
+    whatsapp: "201064570642",
+    facebook: "https://www.facebook.com/share/1Lw8YGHPhk/",
+    instagram: "https://www.instagram.com/a7mvd_e?avpt=MTk5bXVuaDhuMXpwdg==",
+    photo: "6.jpeg"
+  },
+  7: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  8: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  9: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  10: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  11: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  12: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  13: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  14: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  15: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  16: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  17: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  18: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  19: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  20: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  21: {
+    name: "Tarek Ibraheem Said",
+    nickname: "Tarek Ibraheem",
+    governorate: "Kafr EL-Shakh",
+    center: "Fowa",
+    birthDate: "2011-1-30",
+    phone: "01039131707",
+    whatsapp: "201039131707",
+    facebook: "https://www.facebook.com/share/1ChArYFq3q/",
+    instagram: "https://www.instagram.com/_tvrekk?fqnt=cnA3YXN4NW9ienp6",
+    photo: "21.jpg"
+  },
+  22: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  23: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  24: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  25: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  26: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  27: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  28: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  29: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  30: {
+    name: "Magdy Ayman Mohamed EL-Sheikh",
+    nickname: "MGR",
+    governorate: "EL-Gharbia",
+    center: "EL-Santa",
+    birthDate: "2011-1-12",
+    phone: "01558186817",
+    whatsapp: "201552901124",
+    facebook: "https://www.facebook.com/share/1CE8yGnkTQ/",
+    instagram: "https://www.instagram.com/magdyaymanmohamed1?cnvx=dXhieDQzeWlzdjJx",
+    photo: ""
+  },
+  31: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  32: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  33: {
+    name: "Mohamed Ahmed Sobhy Hellala",
+    nickname: "SOBHY",
+    governorate: "EL-Monoufia",
+    center: "Shibeen EL-Koom",
+    birthDate: "2011-1-1",
+    phone: "01041270325",
+    whatsapp: "201041270325",
+    facebook: "https://www.facebook.com/share/1Jc71DWKzS/",
+    instagram: "https://www.instagram.com/mohamd2011.1.1?cplk=MXJ5N2lmdW56Y3h2MA==",
+    photo: "33.png"
+  },
+  34: {
+    name: "Mohamed Ahmed Awad EL-Far",
+    nickname: "JERRY",
+    governorate: "EL-Monoufia",
+    center: "EL-Bagoor",
+    birthDate: "2011-3-5",
+    phone: "01042331611",
+    whatsapp: "201042331611",
+    facebook: "https://www.facebook.com/share/1CVNCuQJC8/",
+    instagram: "https://www.instagram.com/mhmdhmd26102?cnvx=MWt4djV6eXZjcHZqYQ==",
+    photo: "34.jpg"
+  },
+  35: {
+    name: "Mohamed Ahmed Mohamed Hola",
+    nickname: "HOLA",
+    governorate: "EL-Monoufia",
+    center: "EL-Bagoor",
+    birthDate: "2010-12-23",
+    phone: "01037508088",
+    whatsapp: "201037508088",
+    facebook: "https://www.facebook.com/share/19nu4B8En1/",
+    instagram: "https://www.instagram.com/hola_23_12_10?avpt=amJkcnY5Njlnamxl",
+    photo: "35.png"
+  },
+  36: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  37: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  38: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  39: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  40: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  41: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  42: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  43: {
+    name: "Mohamed Hussein Said Mahmoud",
+    nickname: "ABO HUSSEIN",
+    governorate: "EL-Gharbia",
+    center: "EL-Santa",
+    birthDate: "2011-7-19",
+    phone: "01098742699",
+    whatsapp: "201098742699",
+    facebook: "https://www.facebook.com/share/1KHUpLwNv1/",
+    instagram: "",
+    photo: "43.jpg"
+  },
+  44: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  45: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  46: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  47: {
+    name: "Mohamed Medhat Saad Badr",
+    nickname: "MEDHAT",
+    governorate: "EL-Monoufia",
+    center: "Monouf",
+    birthDate: "2011-6-23",
+    phone: "01035670226",
+    whatsapp: "201035670226",
+    facebook: "https://www.facebook.com/share/1JFCP5RscM/",
+    instagram: "",
+    photo: "47.jpg"
+  },
+  48: {
+    name: "Mohamed Wael Mohamed Ghania",
+    nickname: "GHANEYA",
+    governorate: "Kafr EL-Shaikh",
+    center: "Fowa",
+    birthDate: "2011-10-1",
+    phone: "01061865357",
+    whatsapp: "201061865357",
+    facebook: "https://www.facebook.com/share/1H5fGXBmPz/",
+   instagram: "",
+    photo: "48.jpg"
+  },
+  49: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  50: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  51: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  52: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  54: {
+    name: "Yaseen Hasan Mohamed Saleem",
+    nickname: "DONGA",
+    governorate: "EL-Suez",
+    center: "Ataka Neighborhood",
+    birthDate: "2010-6-10",
+    phone: "01007774309",
+    whatsapp: "201007774309",
+    facebook: "https://www.facebook.com/share/19zBXSpYcY/",
+    instagram: "",
+    photo: "54.jpg"
+  },
+  53: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  55: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  56: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  57: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  58: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  59: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/"
+  },
+  60: {
+    name: "",
+    nickname: "",
+    governorate: "",
+    center: "",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: "photo/",
+    
+  },
+  // copy a block, change the number (3, 4, 5 ... 60), and fill it in
+
+};
+
+/* =========================================================
+   DEFAULTS + BUILD STUDENT LIST (no need to edit)
+   ========================================================= */
+const students = Array.from({ length: 60 }, (_, i) => {
+  const n = i + 1;
+  const defaults = {
+    id: n,
+    name: "Atomer " + String(n).padStart(2, "0"),
+    nickname: "Batch 10",
+    governorate: "Matrouh",
+    center: "Dabaa",
+    birthDate: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    instagram: "",
+    photo: ""
+  };
+  const mine = data[n] || {};
+  // empty fields ("") do not erase the defaults
+  Object.keys(mine).forEach(k => { if (mine[k] === "") delete mine[k]; });
+  return { ...defaults, ...mine, id: n };
+});
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = id => document.getElementById(id);
+
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+const serial = id => "Batch10-" + String(id).padStart(1, "0");
+
+function formatBirthDate(date) {
+  if (!date) return "Not provided yet";
+  const parts = date.split("-");
+  if (parts.length !== 3) return "Not provided yet";
+  const year = Number(parts[0]), month = Number(parts[1]), day = Number(parts[2]);
+  const d = new Date(year, month - 1, day, 12);
+  if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) {
+    return "Not provided yet";
+  }
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function makeAvatar(student, big) {
+  const box = el("div", "avatar" + (big ? " big" : ""));
+  const placeholder = () => {
+    box.innerHTML =
+      '<svg viewBox="0 0 100 100">' +
+      '<rect width="100" height="100" fill="#0d2a66"/>' +
+      '<circle cx="50" cy="38" r="18" fill="#f5b82e"/>' +
+      '<path d="M14 100c0-24 16-38 36-38s36 14 36 38z" fill="#f5b82e"/>' +
+      '</svg>';
+  };
+  if (student.photo) {
+    const img = document.createElement("img");
+    img.src = student.photo;
+    img.alt = student.name;
+    img.onerror = placeholder;
+    box.appendChild(img);
+  } else {
+    placeholder();
+  }
+  return box;
+}
+
+/* =========================================================
+   LIST VIEW
+   ========================================================= */
+function renderList() {
+  const q = $("search").value.trim().toLowerCase();
+  const items = students.filter(s =>
+    s.name.toLowerCase().includes(q) || serial(s.id).toLowerCase().includes(q));
+
+  $("count").textContent = items.length + (items.length === 1 ? " Atomer" : " Atomers");
+  const box = $("students");
+  box.replaceChildren();
+
+  if (!items.length) {
+    box.appendChild(el("p", "empty", "No Atomers found."));
+    return;
+  }
+  items.forEach(s => {
+    const card = el("a", "card");
+    card.href = "#/student/" + s.id;
+    const info = el("div");
+    info.append(el("strong", "", s.name), el("small", "", serial(s.id)));
+    card.append(makeAvatar(s, false), info, el("span", "arrow", "→"));
+    box.appendChild(card);
+  });
+}
+
+function setLayout(mode) {
+  $("students").className = "students " + mode;
+  $("btnGrid").classList.toggle("active", mode === "grid");
+  $("btnList").classList.toggle("active", mode === "list");
+}
+
+$("search").addEventListener("input", renderList);
+$("btnGrid").onclick = () => setLayout("grid");
+$("btnList").onclick = () => setLayout("list");
+
+/* =========================================================
+   PROFILE VIEW
+   ========================================================= */
+function addDetail(parent, label, value, copyable) {
+  const row = el("div", "detail");
+  row.append(el("strong", "", label), el("span", "", value || "Not provided yet"));
+  if (copyable && value) {
+    const btn = el("button", "copy", "Copy");
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = "Copied ✓";
+      } catch {
+        btn.textContent = "Failed";
+      }
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    };
+    row.appendChild(btn);
+  }
+  parent.appendChild(row);
+}
+
+// Only http / https links are allowed (safety)
+function addSocial(parent, title, url, cls) {
+  if (!url) return;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return;
+    const a = el("a", cls || "", title);
+    a.href = u.href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    parent.appendChild(a);
+  } catch {
+    // invalid link: ignore
+  }
+}
+
+function renderProfile(id) {
+  const view = $("profileView");
+  view.replaceChildren();
+
+  const s = students.find(x => x.id === id);
+  const card = el("div", "profile");
+  view.appendChild(card);
+
+  if (!s) {
+    card.append(el("h2", "", "Atomer not found"),
+                el("p", "none", "Check the student number in the link."));
+    return;
+  }
+
+  document.title = s.name + " | Atomers Batch 10";
+  card.append(makeAvatar(s, true), el("h2", "", s.name),
+              el("span", "badge", "⚛ @" + s.nickname + " · Atomer"));
+
+  const details = el("div", "details");
+  addDetail(details, "Serial number", serial(s.id));
+  addDetail(details, "Governorate", s.governorate);
+  addDetail(details, "Center", s.center);
+  addDetail(details, "Date of Birth", formatBirthDate(s.birthDate));
+  addDetail(details, "Phone number", s.phone, true);
+  //addDetail(details, "Specialization", s.specialization);//
+  card.appendChild(details);
+
+  card.appendChild(el("h3", "social-title", "Atomer's Social Accounts"));
+  const social = el("div", "social");
+  addSocial(social, "Facebook", s.facebook);
+  addSocial(social, "Instagram", s.instagram, "instagram");
+  if (s.whatsapp) addSocial(social, "WhatsApp 💬", "https://wa.me/" + encodeURIComponent(s.whatsapp), "whatsapp");
+  if (!social.children.length) social.appendChild(el("p", "none", "No social links added yet."));
+  card.appendChild(social);
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function route() {
+  const m = location.hash.match(/^#\/student\/(\d+)$/);
+  $("listView").classList.toggle("hidden", !!m);
+  $("profileView").classList.toggle("hidden", !m);
+  if (m) {
+    renderProfile(Number(m[1]));
+  } else {
+    document.title = "Atomers | Nuclear Batch 10";
+    renderList();
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
